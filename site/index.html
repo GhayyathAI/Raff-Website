@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#382820">
+<meta name="description" content="رَفّ — مكتبتك الرقمية لتنظيم كتبك وملفات PDF وEPUB في مكان واحد.">
+<title>رَفّ | مكتبتك، كما تحب أن تراها</title>
+<style>
+:root{
+ --cream:#F4EBDD;--paper:#FFFCF6;--ink:#382820;
+ --walnut:#4B2D20;--copper:#AD7952;--muted:#806B5A;
+ --line:#E7D9C7;--shadow:0 22px 60px #38282018;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;background:var(--paper);color:var(--ink);
+ font-family:Tahoma,Arial,sans-serif;line-height:1.9;
+}
+a{color:inherit;text-decoration:none}
+button,a{-webkit-tap-highlight-color:transparent}
+.container{width:min(1120px,90%);margin:auto}
+header{
+ position:sticky;top:0;z-index:10;background:#FFFCF6E8;
+ backdrop-filter:blur(14px);border-bottom:1px solid #E7D9C7A8;
+}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:11px;font-weight:900;font-size:23px}
+.brand-mark{
+ width:43px;height:43px;border-radius:14px;background:var(--walnut);
+ color:var(--cream);display:grid;place-items:center;
+ font-family:Georgia,serif;font-size:29px;box-shadow:0 5px 14px #38282030;
+}
+.nav-links{display:flex;align-items:center;gap:27px;color:var(--muted);font-size:14px}
+.nav-links a:hover{color:var(--copper)}
+.btn{
+ display:inline-flex;align-items:center;justify-content:center;gap:9px;
+ padding:13px 23px;border-radius:13px;font-weight:800;font-size:14px;
+ transition:.2s;cursor:pointer;border:1px solid transparent;
+}
+.btn:hover{transform:translateY(-3px);filter:brightness(1.04)}
+.primary{background:var(--walnut);color:white;box-shadow:0 8px 20px #4B2D2030}
+.secondary{border-color:var(--copper);color:var(--walnut);background:transparent}
+.hero{padding:85px 0 95px;overflow:hidden;position:relative}
+.hero:before{
+ content:"";position:absolute;width:470px;height:470px;border-radius:50%;
+ background:#AD79520D;top:-180px;left:-120px;
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:55px;position:relative}
+.eyebrow{color:var(--copper);font-size:13px;font-weight:900;letter-spacing:.5px}
+h1{font-size:clamp(39px,5.5vw,66px);line-height:1.35;margin:17px 0 20px;letter-spacing:-2px}
+h1 span{color:var(--copper)}
+.hero p{font-size:17px;color:var(--muted);max-width:540px;margin:0 0 29px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.note{font-size:12px;color:var(--muted);margin-top:17px}
+.visual{
+ min-height:410px;border-radius:35px;background:var(--cream);
+ display:grid;place-items:center;position:relative;overflow:hidden;
+ border:1px solid #E8D9C6;box-shadow:var(--shadow);
+}
+.visual:before,.visual:after{
+ content:"";position:absolute;border:1px solid #AD795230;border-radius:50%;
+ width:330px;height:330px;
+}
+.visual:after{width:430px;height:430px}
+.shelf{
+ position:relative;z-index:1;width:78%;padding:25px 20px 18px;
+ border-bottom:13px solid #382820;border-radius:4px 4px 12px 12px;
+ background:linear-gradient(180deg,#6B4530,#4B2D20);
+ box-shadow:0 18px 28px #38282030;
+}
+.books{height:180px;display:flex;align-items:end;justify-content:center;gap:8px}
+.book{
+ width:48px;height:150px;border-radius:5px 8px 3px 3px;
+ border:1px solid #ffffff30;box-shadow:inset 5px 0 7px #0002,3px 0 5px #0002;
+ display:flex;align-items:center;justify-content:center;
+ writing-mode:vertical-rl;color:#FFF6E8;font-weight:bold;font-size:12px;
+}
+.book:nth-child(1){height:135px;background:#98714F}
+.book:nth-child(2){height:170px;background:#713F2D}
+.book:nth-child(3){height:145px;background:#B18459}
+.book:nth-child(4){height:180px;background:#3E5949}
+.book:nth-child(5){height:155px;background:#865D42}
+.book:nth-child(6){height:125px;background:#A47B58}
+.shelf-caption{
+ position:absolute;bottom:22px;right:25px;background:var(--paper);
+ padding:10px 16px;border-radius:12px;font-size:12px;
+ box-shadow:var(--shadow);font-weight:bold;
+}
+.section{padding:83px 0}
+.section-head{text-align:center;max-width:650px;margin:0 auto 43px}
+.section-head h2{font-size:34px;margin:7px 0}
+.section-head p{color:var(--muted);margin:0}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:19px}
+.feature{
+ background:var(--paper);border:1px solid var(--line);border-radius:20px;
+ padding:27px 24px;transition:.2s;
+}
+.feature:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.feature-icon{
+ width:49px;height:49px;border-radius:15px;background:var(--cream);
+ display:grid;place-items:center;font-size:23px;margin-bottom:17px;
+}
+.feature h3{font-size:18px;margin:0 0 8px}
+.feature p{font-size:14px;color:var(--muted);margin:0}
+.about{background:var(--cream)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+.about h2{font-size:34px;line-height:1.5;margin:8px 0 15px}
+.about p{color:var(--muted)}
+.checks{padding:0;list-style:none}
+.checks li{margin:12px 0;font-size:14px}
+.checks li:before{content:"✓";color:var(--copper);font-weight:bold;margin-left:10px}
+.quote{
+ background:var(--walnut);color:var(--cream);padding:35px;
+ border-radius:25px;box-shadow:var(--shadow);
+}
+.quote .big{font-family:Georgia,serif;font-size:70px;color:var(--copper);line-height:1}
+.quote h3{font-size:25px;margin:5px 0}
+.quote p{color:#F4EBDDAD;font-size:14px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.step{text-align:center;padding:20px}
+.step-num{
+ width:48px;height:48px;border-radius:50%;display:grid;place-items:center;
+ margin:0 auto 13px;background:var(--walnut);color:white;font-weight:bold;
+}
+.step h3{font-size:17px;margin:5px}
+.step p{font-size:13px;color:var(--muted)}
+.download{
+ background:var(--walnut);color:var(--cream);text-align:center;
+ padding:65px 25px;border-radius:28px;position:relative;overflow:hidden;
+}
+.download:before{
+ content:"ر";position:absolute;font-size:240px;line-height:1;
+ color:#FFFFFF08;left:5%;top:-35px;font-weight:bold;
+}
+.download h2{font-size:34px;margin:0 0 10px;position:relative}
+.download p{color:#F4EBDDAD;margin:0 auto 25px;position:relative}
+.download .btn{position:relative;background:var(--cream);color:var(--walnut)}
+.download .small{font-size:12px;color:#F4EBDD99;margin-top:17px}
+footer{padding:35px 0;margin-top:65px;border-top:1px solid var(--line)}
+.footer-row{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer p{font-size:12px;color:var(--muted);margin:4px 0}
+footer a{color:var(--copper);font-weight:bold}
+@media(max-width:800px){
+ .nav-links{display:none}
+ .hero{padding:55px 0 65px}
+ .hero-grid,.about-grid{grid-template-columns:1fr;gap:35px}
+ .visual{min-height:330px}
+ .features{grid-template-columns:repeat(2,1fr)}
+ .steps{grid-template-columns:1fr}
+ .section{padding:62px 0}
+}
+@media(max-width:520px){
+ .features{grid-template-columns:1fr}
+ .hero p{font-size:15px}
+ .btn{width:100%}
+ .actions{flex-direction:column}
+ .visual{min-height:285px}
+ .shelf{width:88%}
+ .book{width:39px}
+ .section-head h2,.about h2,.download h2{font-size:27px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="container nav">
+  <a class="brand" href="#home">
+   <span class="brand-mark">ر</span><span>رَفّ</span>
+  </a>
+  <nav class="nav-links">
+   <a href="#about">عن التطبيق</a>
+   <a href="#features">المميزات</a>
+   <a href="#how">طريقة الاستخدام</a>
+   <a href="#download">التنزيل</a>
+  </nav>
+  <a class="btn primary" href="#download">تنزيل التطبيق ↓</a>
+ </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+ <div class="container hero-grid">
+  <div>
+   <div class="eyebrow">مكتبتك الرقمية… بلمسة من الأناقة</div>
+   <h1>كتبك تستحق<br><span>مكانًا يليق بها.</span></h1>
+   <p>رَفّ مساحة رقمية تجمع كتبك وملفاتك في مكتبة مرتبة وأنيقة. نظّم رفوفك، خصّص أغلفتك، واجعل الوصول إلى كتبك أسهل.</p>
+   <div class="actions">
+    <a class="btn primary" href="https://github.com/GhayyathAI/Raff/actions/runs/52481804353" target="_blank" rel="noopener">⬇ تنزيل رَفّ</a>
+    <a class="btn secondary" href="#features">اكتشف المميزات</a>
+   </div>
+   <div class="note">تطبيق أندرويد · يدعم ملفات PDF و EPUB</div>
+  </div>
+  <div class="visual" aria-label="رسم توضيحي لرف كتب">
+   <div class="shelf">
+    <div class="books">
+     <div class="book">المعرفة</div><div class="book">القراءة</div>
+     <div class="book">الفكر</div><div class="book">العلم</div>
+     <div class="book">الأدب</div><div class="book">الحكمة</div>
+    </div>
+   </div>
+   <div class="shelf-caption">مكتبتك، كما تحب أن تراها.</div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="features">
+ <div class="container">
+  <div class="section-head">
+   <div class="eyebrow">كل ما تحتاجه لمكتبتك</div>
+   <h2>مكتبة مرتبة. تجربة مريحة.</h2>
+   <p>أدوات عملية تساعدك على تنظيم مجموعتك والعودة إلى كتبك بسهولة.</p>
+  </div>
+  <div class="features">
+   <article class="feature"><div class="feature-icon">📚</div><h3>رفوف منظمة</h3><p>رتّب كتبك في رفوف وتصنيفات تناسب طريقتك في القراءة.</p></article>
+   <article class="feature"><div class="feature-icon">📄</div><h3>ملفات PDF و EPUB</h3><p>أضف ملفات كتبك إلى المكتبة وافتحها باستخدام تطبيقات القراءة على جهازك.</p></article>
+   <article class="feature"><div class="feature-icon">🎨</div><h3>أغلفة مخصصة</h3><p>اختر غلافًا يناسب كتابك واجعل شكل مكتبتك أكثر تميزًا.</p></article>
+   <article class="feature"><div class="feature-icon">🔖</div><h3>علامات مرجعية</h3><p>احفظ أرقام الصفحات والملاحظات لتسهيل الرجوع إلى المواضع المهمة.</p></article>
+   <article class="feature"><div class="feature-icon">⭐</div><h3>المفضلة</h3><p>احتفظ بالكتب التي تهمك في قائمة يسهل الوصول إليها.</p></article>
+   <article class="feature"><div class="feature-icon">🏆</div><h3>إحصاءات وإنجازات</h3><p>تابع الكتب المكتملة واكتشف شارات الإنجاز داخل مكتبتك.</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="section about" id="about">
+ <div class="container about-grid">
+  <div>
+   <div class="eyebrow">ما هو رَفّ؟</div>
+   <h2>رفيق مكتبتك<br>في عالمك الرقمي.</h2>
+   <p>رَفّ تطبيق صُمّم ليمنح كتبك مكانًا منظمًا وجميلًا. بدلًا من تشتت ملفات الكتب، يمكنك جمعها في مكتبة واحدة، وترتيبها بالطريقة التي تفضّلها.</p>
+   <ul class="checks">
+    <li>واجهة عربية سهلة الاستخدام.</li>
+    <li>تنظيم الكتب حسب الرفوف والتصنيفات.</li>
+    <li>إمكانية تمييز الكتب المفضلة والمكتملة.</li>
+    <li>تصميم هادئ مستوحى من دفء المكتبات الورقية.</li>
+   </ul>
+  </div>
+  <div class="quote">
+   <div class="big">“</div>
+   <h3>مكتبتك، كما تحب أن تراها.</h3>
+   <p>كل كتاب له مكان، وكل رف يحكي حكاية. اجعل مكتبتك الرقمية أقرب إلى ذوقك.</p>
+   <div style="color:#AD7952;font-weight:bold;margin-top:22px">رَفّ — مكتبتك الرقمية</div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="how">
+ <div class="container">
+  <div class="section-head">
+   <div class="eyebrow">ابدأ رحلتك</div>
+   <h2>مكتبتك في خطوات بسيطة</h2>
+   <p>ابدأ ببناء مكتبتك الرقمية ورتّب كتبك كما تريد.</p>
+  </div>
+  <div class="steps">
+   <div class="step"><div class="step-num">١</div><h3>أضف كتبك</h3><p>اختر ملفات PDF أو EPUB من جهازك.</p></div>
+   <div class="step"><div class="step-num">٢</div><h3>نظّم مكتبتك</h3><p>أنشئ الرفوف والتصنيفات، واختر الأغلفة.</p></div>
+   <div class="step"><div class="step-num">٣</div><h3>استمتع بالقراءة</h3><p>افتح كتبك، واحفظ علاماتك المرجعية، وتابع إنجازاتك.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="container" id="download">
+ <div class="download">
+  <h2>اجعل كتبك أقرب إليك.</h2>
+  <p>ابدأ بتنظيم مكتبتك الرقمية مع رَفّ.</p>
+  <a class="btn" href="https://github.com/GhayyathAI/Raff/actions/runs/52481804353" target="_blank" rel="noopener">⬇ الانتقال إلى تنزيل التطبيق</a>
+  <div class="small">سيتم فتح صفحة الإصدارات المنشورة عبر GitHub Actions. اختر ملف APK من قسم Artifacts.</div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="container footer-row">
+  <div>
+   <a class="brand" href="#home"><span class="brand-mark">ر</span><span>رَفّ</span></a>
+   <p>مكتبتك، كما تحب أن تراها.</p>
+  </div>
+  <div>
+   <p>إعداد وتطوير: محمد عبد الرحمن غياث</p>
+   <a href="https://wa.me/967778480055?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D8%B1%D9%81%D9%91." target="_blank" rel="noopener">تواصل مع المطوّر عبر واتساب</a>
+  </div>
+  <p>© <span id="year"></span> رَفّ. جميع الحقوق محفوظة.</p>
+ </div>
+</footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>
